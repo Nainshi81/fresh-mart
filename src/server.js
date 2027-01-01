@@ -8,6 +8,7 @@ import { enqueue, accept, saveLocation, startWorker } from './dispatch.js';
 import { initSupport, registerSupport } from './support.js';
 import { initAuth, registerAuth } from './auth.js';
 import { registerExtras } from './extras.js';
+import { initCatalog, registerCatalog } from './catalog.js';
 
 if (!process.env.JWT_SECRET) throw new Error('Set JWT_SECRET');
 const app = Fastify({ logger: true });
@@ -243,5 +244,7 @@ registerSupport(app, auth);
 await initAuth();
 registerAuth(app);
 registerExtras(app);
+await initCatalog();
+registerCatalog(app, auth);
 await startWorker();
 await app.listen({ port: Number(process.env.PORT ?? 3000), host: '0.0.0.0' });
